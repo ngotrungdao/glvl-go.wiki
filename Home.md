@@ -6,6 +6,8 @@ A hand-written Go/cgo wrapper around [LVGL](https://lvgl.io/) 9.6, targeting the
 
 - **[Using lvgl-go as a Library](Using-lvgl-go-as-a-Library)** — requirements, adding it to a new project, a minimal working example, and the build command.
 - **[Widget Basics](Widget-Basics)** — the shared API every widget gets for free (positioning, styling, events, memory ownership, data binding), so individual widget pages don't repeat it 37 times.
+- **[Layout](Layout)** — Flex and Grid, LVGL's two container layout systems.
+- **[Core Subsystems](Core-Subsystems)** — Timers, Animations, Group/Indev focus navigation, Observer/Subject data binding, Translation, and the virtual Filesystem layer.
 
 ## Widgets
 

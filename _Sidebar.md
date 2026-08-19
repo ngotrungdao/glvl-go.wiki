@@ -3,6 +3,8 @@
 **Getting started**
 - [Using lvgl-go as a Library](Using-lvgl-go-as-a-Library)
 - [Widget Basics](Widget-Basics)
+- [Layout](Layout)
+- [Core Subsystems](Core-Subsystems)
 
 **Input controls**
 - [Button](Button)
