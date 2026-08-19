@@ -19,12 +19,27 @@ sw := lvgl.NewSwitch(disp.ScreenActive())
 ## Example
 
 ```go
-sw := lvgl.NewSwitch(disp.ScreenActive())
-sw.Center()
+package main
 
-sw.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
-	fmt.Println("switch on:", sw.On())
-})
+import (
+	"fmt"
+
+	"lvgl"
+)
+
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "switch")
+
+	sw := lvgl.NewSwitch(disp.ScreenActive())
+	sw.Center()
+
+	sw.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
+		fmt.Println("switch on:", sw.On())
+	})
+
+	lvgl.Run(disp)
+}
 ```
 
 ## Notes

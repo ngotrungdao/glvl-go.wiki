@@ -41,14 +41,25 @@ bar := lvgl.NewBar(disp.ScreenActive())
 ## Example
 
 ```go
-bar := lvgl.NewBar(disp.ScreenActive())
-bar.SetRange(0, 100)
-bar.SetWidth(200)
-bar.Center()
-bar.SetValue(70, true) // animate=true
+package main
 
-// Range mode, two handles worth of fill:
-bar.SetMode(lvgl.BarModeRange)
-bar.SetStartValue(20, true)
-bar.SetValue(80, true)
+import "lvgl"
+
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "bar")
+
+	bar := lvgl.NewBar(disp.ScreenActive())
+	bar.SetRange(0, 100)
+	bar.SetWidth(200)
+	bar.Center()
+	bar.SetValue(70, true) // animate=true
+
+	// Range mode, two handles worth of fill:
+	bar.SetMode(lvgl.BarModeRange)
+	bar.SetStartValue(20, true)
+	bar.SetValue(80, true)
+
+	lvgl.Run(disp)
+}
 ```

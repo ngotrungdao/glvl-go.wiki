@@ -40,14 +40,29 @@ arc := lvgl.NewArc(disp.ScreenActive())
 ## Example
 
 ```go
-arc := lvgl.NewArc(disp.ScreenActive())
-arc.SetRange(0, 100)
-arc.SetBgAngles(135, 45) // three-quarter circle
-arc.SetValue(30)
-arc.SetSize(150, 150)
-arc.Center()
+package main
 
-arc.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
-	fmt.Println("arc:", arc.Value())
-})
+import (
+	"fmt"
+
+	"lvgl"
+)
+
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "arc")
+
+	arc := lvgl.NewArc(disp.ScreenActive())
+	arc.SetRange(0, 100)
+	arc.SetBgAngles(135, 45) // three-quarter circle
+	arc.SetValue(30)
+	arc.SetSize(150, 150)
+	arc.Center()
+
+	arc.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
+		fmt.Println("arc:", arc.Value())
+	})
+
+	lvgl.Run(disp)
+}
 ```

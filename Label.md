@@ -40,14 +40,28 @@ label := lvgl.NewLabel(disp.ScreenActive())
 ## Example
 
 ```go
-label := lvgl.NewLabel(disp.ScreenActive())
-label.SetLongMode(lvgl.LabelLongModeDots)
-label.SetWidth(200)
-label.SetText("This is a long line of text that will be truncated with dots.")
-label.Center()
+package main
 
-// or, reactively:
-subject := lvgl.NewSubjectInt(0)
-countLabel := lvgl.NewLabel(disp.ScreenActive())
-countLabel.BindText(subject, "Count: %d")
+import "lvgl"
+
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "label")
+	screen := disp.ScreenActive()
+
+	label := lvgl.NewLabel(screen)
+	label.SetLongMode(lvgl.LabelLongModeDots)
+	label.SetWidth(200)
+	label.SetText("This is a long line of text that will be truncated with dots.")
+	label.Center()
+
+	// or, reactively:
+	subject := lvgl.NewSubjectInt(0)
+	defer subject.Delete()
+	countLabel := lvgl.NewLabel(screen)
+	countLabel.SetPos(0, 40)
+	countLabel.BindText(subject, "Count: %d")
+
+	lvgl.Run(disp)
+}
 ```

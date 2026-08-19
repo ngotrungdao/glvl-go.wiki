@@ -20,12 +20,28 @@ cb := lvgl.NewCheckbox(disp.ScreenActive())
 ## Example
 
 ```go
-cb := lvgl.NewCheckbox(disp.ScreenActive())
-cb.SetText("Enable notifications")
+package main
 
-cb.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
-	fmt.Println("checked:", cb.Checked())
-})
+import (
+	"fmt"
+
+	"lvgl"
+)
+
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "checkbox")
+
+	cb := lvgl.NewCheckbox(disp.ScreenActive())
+	cb.SetText("Enable notifications")
+	cb.Center()
+
+	cb.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
+		fmt.Println("checked:", cb.Checked())
+	})
+
+	lvgl.Run(disp)
+}
 ```
 
 ## Notes

@@ -44,13 +44,28 @@ slider := lvgl.NewSlider(disp.ScreenActive())
 ## Example
 
 ```go
-slider := lvgl.NewSlider(disp.ScreenActive())
-slider.SetRange(0, 100)
-slider.SetValue(50, false)
-slider.SetWidth(200)
-slider.Center()
+package main
 
-slider.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
-	fmt.Println("slider:", slider.Value())
-})
+import (
+	"fmt"
+
+	"lvgl"
+)
+
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "slider")
+
+	slider := lvgl.NewSlider(disp.ScreenActive())
+	slider.SetRange(0, 100)
+	slider.SetValue(50, false)
+	slider.SetWidth(200)
+	slider.Center()
+
+	slider.AddEventCB(lvgl.EventValueChanged, func(e *lvgl.Event) {
+		fmt.Println("slider:", slider.Value())
+	})
+
+	lvgl.Run(disp)
+}
 ```

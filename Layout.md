@@ -23,18 +23,30 @@ child.SetFlexGrow(grow uint8)
 ### Example
 
 ```go
-row := lvgl.NewObj(disp.ScreenActive())
-row.SetSize(300, 60)
-row.SetFlexFlow(lvgl.FlexFlowRow)
-row.SetFlexAlign(lvgl.FlexAlignSpaceBetween, lvgl.FlexAlignCenter, lvgl.FlexAlignCenter)
+package main
 
-for i := 0; i < 3; i++ {
-	btn := lvgl.NewButton(row.Obj)
-	btn.SetSize(60, 40)
+import "lvgl"
+
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "flex layout")
+
+	row := lvgl.NewObj(disp.ScreenActive())
+	row.SetSize(300, 60)
+	row.Center()
+	row.SetFlexFlow(lvgl.FlexFlowRow)
+	row.SetFlexAlign(lvgl.FlexAlignSpaceBetween, lvgl.FlexAlignCenter, lvgl.FlexAlignCenter)
+
+	for i := 0; i < 3; i++ {
+		btn := lvgl.NewButton(row.Obj)
+		btn.SetSize(60, 40)
+	}
+
+	// make the middle button take up any extra space:
+	row.Child(1).SetFlexGrow(1)
+
+	lvgl.Run(disp)
 }
-
-// make the middle button take up any extra space:
-row.Child(1).SetFlexGrow(1)
 ```
 
 (`lvgl_go`'s prebuilt example `example/gallery` and `example/gallery2` use flex layouts extensively — see the repo for larger real examples.)
@@ -69,21 +81,33 @@ child.SetGridCell(colAlign GridAlign, colPos, colSpan int32, rowAlign GridAlign,
 ### Example
 
 ```go
-cols := lvgl.NewGridDsc(100, lvgl.Fr(1))
-rows := lvgl.NewGridDsc(40, 40, 40)
-defer cols.Delete()
-defer rows.Delete()
+package main
 
-grid := lvgl.NewObj(disp.ScreenActive())
-grid.SetSize(300, 150)
-grid.SetGridDscArray(cols, rows)
+import "lvgl"
 
-label := lvgl.NewLabel(grid.Obj)
-label.SetText("Name:")
-label.SetGridCell(lvgl.GridAlignStart, 0, 1, lvgl.GridAlignCenter, 0, 1)
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "grid layout")
 
-input := lvgl.NewTextArea(grid.Obj)
-input.SetGridCell(lvgl.GridAlignStretch, 1, 1, lvgl.GridAlignCenter, 0, 1)
+	cols := lvgl.NewGridDsc(100, lvgl.Fr(1))
+	rows := lvgl.NewGridDsc(40, 40, 40)
+	defer cols.Delete()
+	defer rows.Delete()
+
+	grid := lvgl.NewObj(disp.ScreenActive())
+	grid.SetSize(300, 150)
+	grid.Center()
+	grid.SetGridDscArray(cols, rows)
+
+	label := lvgl.NewLabel(grid.Obj)
+	label.SetText("Name:")
+	label.SetGridCell(lvgl.GridAlignStart, 0, 1, lvgl.GridAlignCenter, 0, 1)
+
+	input := lvgl.NewTextArea(grid.Obj)
+	input.SetGridCell(lvgl.GridAlignStretch, 1, 1, lvgl.GridAlignCenter, 0, 1)
+
+	lvgl.Run(disp)
+}
 ```
 
 ## Sizing helpers

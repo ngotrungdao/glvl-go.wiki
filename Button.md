@@ -19,17 +19,28 @@ None beyond the shared `Obj` API — see [Widget Basics](Widget-Basics).
 ## Example
 
 ```go
-btn := lvgl.NewButton(disp.ScreenActive())
-btn.SetSize(120, 40)
-btn.Center()
+package main
 
-label := lvgl.NewLabel(btn.Obj)
-label.SetText("Click me")
-label.Center()
+import "lvgl"
 
-btn.AddEventCB(lvgl.EventClicked, func(e *lvgl.Event) {
-	label.SetText("Clicked!")
-})
+func main() {
+	lvgl.Init()
+	disp := lvgl.SDLWindowCreate(480, 320, "button")
+
+	btn := lvgl.NewButton(disp.ScreenActive())
+	btn.SetSize(120, 40)
+	btn.Center()
+
+	label := lvgl.NewLabel(btn.Obj)
+	label.SetText("Click me")
+	label.Center()
+
+	btn.AddEventCB(lvgl.EventClicked, func(e *lvgl.Event) {
+		label.SetText("Clicked!")
+	})
+
+	lvgl.Run(disp)
+}
 ```
 
 ## Notes
