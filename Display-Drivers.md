@@ -40,7 +40,11 @@ For a genuinely headless target — no desktop environment at all — `display_d
 package main
 
 import (
-	"log"
+	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
+	"time"
 
 	"lvgl"
 )
@@ -51,30 +55,36 @@ func main() {
 	disp := lvgl.DRMDisplayCreate()
 	path, err := lvgl.FindDRMDevicePath() // or a literal "/dev/dri/card0"
 	if err != nil {
-		log.Fatal(err)
+		fmt.Println("FindDRMDevicePath:", err)
+		os.Exit(1)
 	}
 	if err := disp.SetFile(path, -1); err != nil { // -1: auto-select the connector
-		log.Fatal(err)
+		fmt.Println("SetFile:", err)
+		os.Exit(1)
 	}
 
 	label := lvgl.NewLabel(disp.ScreenActive())
 	label.SetText("Hello from a headless Pi")
 	label.Center()
 
-	// no lvgl.Run() here -- that's typed to the SDL Display and DRM has no
-	// "window closed" event anyway. Drive the loop yourself, e.g.:
-	//
-	//   for {
-	//       lvgl.TimerHandler()
-	//       time.Sleep(16 * time.Millisecond)
-	//   }
-	//
-	// see example/headless-drm in the repo for the full pattern, including
-	// a clean exit on Ctrl+C/SIGTERM.
+	// No lvgl.Run() here -- it's typed to the SDL Display, and DRM has no
+	// "window closed" event to key off anyway. Loop until killed instead.
+	stop := make(chan os.Signal, 1)
+	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
+
+	for {
+		select {
+		case <-stop:
+			return
+		default:
+		}
+		lvgl.TimerHandler()
+		time.Sleep(16 * time.Millisecond)
+	}
 }
 ```
 
-The repo's `example/headless-drm` is the full runnable version of this — UI, evdev input wiring, and a signal-driven exit loop:
+The repo's `example/headless-drm` is the fuller runnable version of this — UI, evdev input wiring, and a signal-driven exit loop:
 
 ```
 go run ./example/headless-drm                        # auto-detect the DRM device
