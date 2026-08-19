@@ -1,6 +1,6 @@
 # Using lvgl-go as a Library
 
-`lvgl-go` is a hand-written Go/cgo wrapper around [LVGL](https://lvgl.io/) 9.6, targeting the **SDL2** display backend. This page covers pulling it into a brand-new project, the build requirements, and a minimal working example.
+`lvgl-go` is a hand-written Go/cgo wrapper around [LVGL](https://lvgl.io/) 9.6, primarily targeting the **SDL2** display backend (a windowed app on a desktop). This page covers pulling it into a brand-new project, the build requirements, and a minimal working example. For a windowless, fullscreen target with no desktop environment at all — e.g. a headless Raspberry Pi — see [Display Drivers](Display-Drivers) instead.
 
 ## 1. Requirements
 
@@ -99,3 +99,5 @@ If the link step fails looking for `-lSDL2` or Wayland symbols, see the Requirem
 - `Display.Pointer()` / `Display.Keyboard()` create SDL's process-wide mouse/keyboard input devices (unlike some other LVGL display drivers, these aren't tied to one specific `*Display`).
 - This build has `LV_SDL_DIRECT_EXIT=1`: closing the window via its own `[x]` button causes LVGL's SDL driver to call `exit(0)` directly from its internal event pump once the last window closes — your Go program's `Run()` loop never regains control for that path, so don't rely on code after `Run()` for cleanup in that case. `Display.Close()` (a programmatic close) doesn't have this problem.
 - SDL2 itself may present through X11/XWayland rather than natively through Wayland depending on your system's SDL2 build (`sdl2-compat` in particular has its own heuristics here) — this is entirely outside the Go wrapper's control.
+
+Want no window at all instead — a fullscreen app with no title bar, running directly on the display with no desktop environment present? That's a different driver, not an option on `Display`. See [Display Drivers](Display-Drivers).

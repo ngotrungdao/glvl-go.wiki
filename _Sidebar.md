@@ -2,6 +2,7 @@
 
 **Getting started**
 - [Using lvgl-go as a Library](Using-lvgl-go-as-a-Library)
+- [Display Drivers](Display-Drivers)
 - [Widget Basics](Widget-Basics)
 - [Layout](Layout)
 - [Core Subsystems](Core-Subsystems)
