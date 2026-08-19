@@ -1,1 +1,16 @@
-Welcome to the glvl-go wiki!
+# lvgl-go
+
+A hand-written Go/cgo wrapper around [LVGL](https://lvgl.io/) 9.6, targeting the **SDL2** display backend. It covers the core object model, the event system, styles, flex/grid layout, animation, and 37 widgets — a broad, practical wrapper, not a complete 1:1 binding of LVGL's ~216 headers.
+
+## Start here
+
+- **[Using lvgl-go as a Library](Using-lvgl-go-as-a-Library)** — requirements, adding it to a new project, a minimal working example, and the build command.
+- **[Widget Basics](Widget-Basics)** — the shared API every widget gets for free (positioning, styling, events, memory ownership, data binding), so individual widget pages don't repeat it 37 times.
+
+## Widgets
+
+See the sidebar for the full list, grouped by category. Every widget page follows the same shape: constructor, any widget-specific types/constants, methods grouped by purpose, a runnable example, and notes for anything unusual (missing upstream features, known bugs, extra system dependencies).
+
+## Project docs
+
+The repo's own [README](https://github.com/ngotrungdao/glvl-go/blob/main/README.md) covers things this wiki doesn't duplicate: the exact file-layout convention (`core_*.go`, `widgets_*.go`, ...), the C-heap memory-pinning rules for `Style`/`GridDsc`/`Subject`/image-source strings, and a "Known limitations" section for build-specific quirks (rendering backend, a few widgets that don't render correctly with the current prebuilt library, etc.).
